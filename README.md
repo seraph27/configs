@@ -1,6 +1,19 @@
 # configs
 
-Personal Neovim config built on [LazyVim](https://github.com/LazyVim/LazyVim), tuned for competitive programming (C++/Rust) and general use, plus a Claude Code setup.
+All-in-one macOS dotfiles: **Neovim** ([LazyVim](https://github.com/LazyVim/LazyVim), tuned for C++/Rust competitive programming), **zsh**, **git**, **tmux**, **Homebrew (`Brewfile`)**, and my **Claude Code / Codex shared agent setup** (`ai/GLOBAL.md`, status line, and hooks).
+
+## What's Inside
+
+| Path | What it manages |
+|---|---|
+| `zsh/` | `.zshrc` and `.zprofile` (portable `$HOME`; put machine-specific secrets in `~/.zshrc.local`, which is gitignored) |
+| `git/` | `.gitconfig` (`gh` credential helper, `git-lfs`) |
+| `ai/GLOBAL.md` | Shared instructions symlinked to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` |
+| `claude/` | Claude Code status line, safety hooks, and portable `settings.json` |
+| `nvim/` | LazyVim configuration + competitive programming plugins & templates |
+| `tmux/` | `tmux.conf` |
+| `Brewfile` | Homebrew packages snapshot |
+| `sync.sh` | Secret-checked auto-sync script (refreshes `Brewfile`, aborts if any token/key pattern appears, commits & pushes; symlinked as `sync-dotfiles`) |
 
 ## Claude Code
 
