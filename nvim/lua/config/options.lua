@@ -15,16 +15,18 @@ vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
 
--- 2-space tabs for web dev files
+-- 2-space tabs for web files, 4 spaces for AtCoder TypeScript
 vim.api.nvim_create_autocmd("FileType", {
   pattern = {
     "javascript", "javascriptreact", "typescript", "typescriptreact",
     "svelte", "astro", "html", "css", "scss", "json", "jsonc", "yaml",
   },
   callback = function()
-    vim.opt_local.tabstop = 2
-    vim.opt_local.softtabstop = 2
-    vim.opt_local.shiftwidth = 2
+    local path = vim.api.nvim_buf_get_name(0)
+    local width = vim.bo.filetype == "typescript" and path:find("/atcoder/", 1, true) and 4 or 2
+    vim.opt_local.tabstop = width
+    vim.opt_local.softtabstop = width
+    vim.opt_local.shiftwidth = width
   end,
 })
 

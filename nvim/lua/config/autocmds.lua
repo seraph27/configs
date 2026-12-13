@@ -1,10 +1,3 @@
-vim.api.nvim_create_autocmd("ColorScheme", {
-  pattern = "*",
-  callback = function()
-    vim.api.nvim_set_hl(0, "CodeiumSuggestion", { fg = "#6b7280" })
-  end,
-})
-
 -- Swap multitest → atcoder template when CompetiTest receives an AtCoder problem
 vim.api.nvim_create_autocmd("BufReadPost", {
   pattern = "*.cpp",

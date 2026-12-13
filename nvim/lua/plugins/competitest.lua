@@ -1,9 +1,69 @@
 -- CompetiTest plugin for competitive programming
+local function notify_submit_page(message, level)
+  vim.notify(message, level or vim.log.levels.INFO, { title = "CompetiTest" })
+end
+
+local function current_problem_url()
+  local limit = math.min(vim.api.nvim_buf_line_count(0), 80)
+  local lines = vim.api.nvim_buf_get_lines(0, 0, limit, false)
+
+  for _, line in ipairs(lines) do
+    local url = line:match("https?://%S+")
+    if url and not url:find("%$%(URL%)", 1, false) then
+      return url:gsub("[%)%]%},;]+$", "")
+    end
+  end
+end
+
+local function submission_url(problem_url)
+  local group, contest = problem_url:match("codeforces%.com/group/([^/]+)/contest/(%d+)/problem/")
+  if group and contest then
+    return ("https://codeforces.com/group/%s/contest/%s/submit"):format(group, contest)
+  end
+
+  contest = problem_url:match("codeforces%.com/contest/(%d+)/problem/")
+  if contest then
+    return ("https://codeforces.com/contest/%s/submit"):format(contest)
+  end
+
+  contest = problem_url:match("codeforces%.com/problemset/problem/(%d+)/")
+  if contest then
+    return ("https://codeforces.com/contest/%s/submit"):format(contest)
+  end
+
+  contest = problem_url:match("codeforces%.com/gym/(%d+)/problem/")
+  if contest then
+    return ("https://codeforces.com/gym/%s/submit"):format(contest)
+  end
+
+  local atcoder_contest, task = problem_url:match("atcoder%.jp/contests/([^/]+)/tasks/([^/?#]+)")
+  if atcoder_contest and task then
+    return ("https://atcoder.jp/contests/%s/submit?taskScreenName=%s"):format(atcoder_contest, task)
+  end
+end
+
+local function open_submission_page()
+  local problem_url = current_problem_url()
+  if not problem_url then
+    notify_submit_page("No problem URL found in the first 80 lines", vim.log.levels.ERROR)
+    return
+  end
+
+  local url = submission_url(problem_url)
+  if not url then
+    notify_submit_page("No submit page rule for " .. problem_url, vim.log.levels.ERROR)
+    return
+  end
+
+  vim.fn.jobstart({ "open", url }, { detach = true })
+end
+
 return {
   "xeluxee/competitest.nvim",
   dependencies = "MunifTanjim/nui.nvim",
   cmd = "CompetiTest",
   keys = {
+    { "<leader>j", open_submission_page, desc = "Open submit page" },
     { "<leader>cr", "<cmd>CompetiTest run<CR>", desc = "CompetiTest Run" },
     { "<leader>ca", "<cmd>CompetiTest add_testcase<CR>", desc = "CompetiTest Add testcase" },
     { "<leader>ce", "<cmd>CompetiTest edit_testcase<CR>", desc = "CompetiTest Edit testcase" },
@@ -212,4 +272,3 @@ return {
     received_problems_path_modifiers = { ":p" },
   },
 }
-
