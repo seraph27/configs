@@ -52,8 +52,6 @@ brew "libpq"
 brew "pango"
 # Library to render SVG files using Cairo
 brew "librsvg"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.14"
 # Next-gen compiler infrastructure
 brew "llvm"
 # Feature-rich command-line audio/video downloader
@@ -70,6 +68,8 @@ brew "nuclei"
 brew "opencc"
 # Open-source vector similarity search for Postgres
 brew "pgvector"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
 # Execute binaries from Python packages in isolated environments
 brew "pipx"
 # Package compiler and linker metadata toolkit
@@ -159,5 +159,4 @@ cask "unity-cli"
 # Management tool for Unity
 cask "unity-hub"
 uv "gdtoolkit"
-npm "corepack"
 npm "vercel"
