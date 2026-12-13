@@ -5,7 +5,7 @@ DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 cd "$DOTFILES"
 
 if command -v brew >/dev/null 2>&1; then
-  brew bundle dump --describe --force --file="$DOTFILES/Brewfile" >/dev/null 2>&1 || true
+  brew bundle dump --force --file="$DOTFILES/Brewfile" >/dev/null 2>&1 || true
 fi
 
 git add -A
