@@ -149,6 +149,8 @@ cask "localsend"
 cask "ngrok/ngrok/ngrok"
 # Whisper dictation/transcription app
 cask "opensuperwhisper"
+# Minecraft launcher
+cask "prismlauncher"
 cask "humanlayer/humanlayer/riptide-beta"
 # System monitor for the menu bar
 cask "stats"
